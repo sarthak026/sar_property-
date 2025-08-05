@@ -49,7 +49,7 @@ export const AppSidebar = () => {
   const [location] = useLocation();
 
   return (
-    <div className="w-64 bg-card border-r border-border h-screen flex flex-col">
+    <div className="w-64 bg-card border-r border-border h-screen flex flex-col fixed left-0 top-0 z-40">
       {/* Logo */}
       <div className="p-6 border-b border-border">
         <div className="flex items-center gap-3">

@@ -63,7 +63,7 @@ const MarketInsights = () => {
     <div className="flex min-h-screen bg-background">
       <AppSidebar />
       
-      <div className="flex-1 ml-64">
+      <div className="flex-1 ml-64 w-full">
         {/* Header */}
         <header className="h-16 border-b border-border bg-card px-6 flex items-center justify-between">
           <div className="flex items-center gap-3">

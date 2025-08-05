@@ -40,7 +40,7 @@ All colors MUST be HSL.
     --destructive-foreground: 0 0% 100%;
 
     --border: 233 15% 96%; /* #F1F1F5 - Light gray borders */
-    --input: 0 0% 100%; /* White inputs with border */
+    --input: 233 15% 96%; /* Light gray inputs with border for better visibility */
     --ring: 216 100% 50%; /* Blue focus ring */
 
     /* Investment specific colors */
@@ -75,6 +75,16 @@ All colors MUST be HSL.
     --sidebar-border: 233 15% 96%; /* Light gray border */
 
     --sidebar-ring: 216 100% 50%; /* Blue focus ring */
+  }
+
+  /* Input field styling fixes */
+  input:not([type="checkbox"]):not([type="radio"]) {
+    color: hsl(var(--foreground)) !important;
+    background-color: hsl(var(--background)) !important;
+  }
+  
+  input::placeholder {
+    color: hsl(var(--muted-foreground)) !important;
   }
 
   .dark {
