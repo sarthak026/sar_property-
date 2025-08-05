@@ -1,4 +1,4 @@
-import { BarChart3, Home, Building, Shield, DollarSign, MessageCircle, Search } from 'lucide-react';
+import { BarChart3, Home, Building, Shield, DollarSign, MessageCircle, Calculator, TrendingUp, Search, User } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
 const sidebarItems = [
@@ -14,6 +14,21 @@ const sidebarItems = [
     path: '/properties' 
   },
   { 
+    name: 'Investment Analyzer', 
+    icon: Calculator, 
+    path: '/analyzer' 
+  },
+  { 
+    name: 'Property Valuation', 
+    icon: Search, 
+    path: '/valuation' 
+  },
+  { 
+    name: 'Market Insights', 
+    icon: TrendingUp, 
+    path: '/market-insights' 
+  },
+  { 
     name: 'Insurance', 
     icon: Shield, 
     path: '/insurance' 
@@ -24,7 +39,7 @@ const sidebarItems = [
     path: '/income' 
   },
   { 
-    name: 'Chat', 
+    name: 'AI Chat', 
     icon: MessageCircle, 
     path: '/chat' 
   },
@@ -69,8 +84,15 @@ export const AppSidebar = () => {
         })}
       </nav>
 
-      {/* Log Out at bottom */}
-      <div className="p-4">
+      {/* Profile and Log Out at bottom */}
+      <div className="p-4 space-y-2">
+        <Link
+          href="/profile"
+          className="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full"
+        >
+          <User className="w-5 h-5" />
+          <span className="font-body">Profile</span>
+        </Link>
         <button className="flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium text-muted-foreground hover:bg-muted hover:text-foreground w-full">
           <div className="w-5 h-5 rounded-full bg-muted-foreground/20" />
           <span className="font-body">Log Out</span>
