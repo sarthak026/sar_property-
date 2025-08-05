@@ -258,6 +258,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // AI Chat endpoint
+  app.post('/api/ai-chat', async (req, res) => {
+    try {
+      const { message } = req.body;
+      
+      if (!message) {
+        return res.status(400).json({ error: 'Message is required' });
+      }
+
+      // Import the AI service
+      const { PropertyAIEngine } = await import('./ai');
+      const aiEngine = new PropertyAIEngine();
+      
+      // Generate AI response based on the message
+      const response = await aiEngine.chatWithAI(message);
+      
+      res.json({ response });
+    } catch (error) {
+      console.error('AI chat error:', error);
+      res.status(500).json({ 
+        error: 'Failed to generate AI response',
+        response: "I'm having trouble connecting right now. Please try again later."
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -1,10 +1,21 @@
-import { DollarSign, TrendingUp, Calendar, PieChart } from 'lucide-react';
+import { useState } from 'react';
+import { DollarSign, TrendingUp, Calendar, PieChart, X } from 'lucide-react';
 import { AppSidebar } from '@/components/AppSidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 const Income = () => {
+  const [showRecordModal, setShowRecordModal] = useState(false);
+  const [recordData, setRecordData] = useState({
+    property: '',
+    amount: '',
+    date: '',
+    description: ''
+  });
   const incomeStreams = [
     {
       id: 1,
@@ -55,7 +66,7 @@ const Income = () => {
         {/* Header */}
         <header className="h-16 border-b border-border bg-card px-6 flex items-center justify-between">
           <h1 className="font-heading font-semibold text-xl text-foreground">Income Management</h1>
-          <Button className="gap-2">
+          <Button className="gap-2" onClick={() => setShowRecordModal(true)}>
             <DollarSign className="w-4 h-4" />
             Record Payment
           </Button>
@@ -230,6 +241,67 @@ const Income = () => {
             </CardContent>
           </Card>
         </main>
+
+        {/* Record Payment Modal */}
+        <Dialog open={showRecordModal} onOpenChange={setShowRecordModal}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Record New Payment</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="property">Property</Label>
+                <Input
+                  id="property"
+                  placeholder="Select or enter property address"
+                  value={recordData.property}
+                  onChange={(e) => setRecordData({...recordData, property: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label htmlFor="amount">Amount</Label>
+                <Input
+                  id="amount"
+                  type="number"
+                  placeholder="Enter amount"
+                  value={recordData.amount}
+                  onChange={(e) => setRecordData({...recordData, amount: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label htmlFor="date">Date</Label>
+                <Input
+                  id="date"
+                  type="date"
+                  value={recordData.date}
+                  onChange={(e) => setRecordData({...recordData, date: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label htmlFor="description">Description</Label>
+                <Input
+                  id="description"
+                  placeholder="Payment description"
+                  value={recordData.description}
+                  onChange={(e) => setRecordData({...recordData, description: e.target.value})}
+                />
+              </div>
+              <div className="flex gap-3">
+                <Button className="flex-1" onClick={() => {
+                  // Here you would normally save the payment record
+                  console.log('Recording payment:', recordData);
+                  setShowRecordModal(false);
+                  setRecordData({ property: '', amount: '', date: '', description: '' });
+                }}>
+                  Record Payment
+                </Button>
+                <Button variant="outline" onClick={() => setShowRecordModal(false)}>
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
