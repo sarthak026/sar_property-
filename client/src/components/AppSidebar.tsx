@@ -1,5 +1,5 @@
 import { BarChart3, Home, Building, Shield, DollarSign, MessageCircle, Search } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'wouter';
 
 const sidebarItems = [
   { 
@@ -31,6 +31,8 @@ const sidebarItems = [
 ];
 
 export const AppSidebar = () => {
+  const [location] = useLocation();
+
   return (
     <div className="w-64 bg-card border-r border-border h-screen flex flex-col">
       {/* Logo */}
@@ -49,21 +51,20 @@ export const AppSidebar = () => {
       <nav className="p-4 space-y-2 flex-1">
         {sidebarItems.map((item) => {
           const Icon = item.icon;
+          const isActive = location === item.path || item.isActive;
           return (
-            <NavLink
+            <Link
               key={item.name}
-              to={item.path}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium ${
-                  isActive || item.isActive
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                }`
-              }
+              href={item.path}
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-medium ${
+                isActive
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              }`}
             >
               <Icon className="w-5 h-5" />
               <span className="font-body">{item.name}</span>
-            </NavLink>
+            </Link>
           );
         })}
       </nav>
