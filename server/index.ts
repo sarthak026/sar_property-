@@ -57,7 +57,7 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  const port = 5000;
+  const port = 5001;
 server.listen(port, "127.0.0.1", () => {
   log(`serving on port ${port}`);
 });
